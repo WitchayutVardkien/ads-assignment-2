@@ -14,28 +14,16 @@ def fast_power_mod(base: int, exp: int, mod: int) -> int:
 
 
 def total_file_size(node: dict[str, Any], ext: str | None = None) -> int:
-    """Compute total disk usage (in KB) of a nested folder/file tree using MULTIPLE recursion.
-
-    Node schema:
-      - File node:
-          {"type": "file", "name": "lab1.py", "size": 12}
-      - Folder node:
-          {"type": "folder", "name": "labs", "size": 4, "children": [ ... ]}
-
-    Rules:
-      - Must be implemented recursively.
-      - If ext is None:
-          Return the total size of ALL folders (including their own metadata `size`)
-          and ALL files inside `node`'s subtree.
-      - If ext is a string (e.g., ".py", ".html"):
-          Return the total size of ONLY file nodes whose `name` ends with `ext`
-          (case-sensitive). Do NOT include folder metadata sizes when filtering by ext.
-      - A folder may have an empty `children` list [].
-
-    Target Time Complexity: O(N), where N is the total number of nodes in the tree.
-    """
-    # TODO (Commit 4): Implement multiple recursion over folder children
-    pass
+    if node["type"] == "file":
+        if ext is None or node["name"].endswith(ext):
+            return node["size"]
+        return 0
+    total = 0
+    if ext is None:
+        total = node["size"]
+    for child in node["children"]:
+        total = total + total_file_size(child, ext)
+    return total
 
 
 def find_first_at_least(sorted_data: list[int], target: int) -> int:
