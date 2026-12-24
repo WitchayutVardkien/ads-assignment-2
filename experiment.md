@@ -11,7 +11,7 @@
 ## Part 1: Observed Values (from `python benchmark.py`) — 1 Point
 
 <!-- Do NOT rename the keys on the left of '='; replace TODO with exact values -->
-- - `bad_fibonacci_calls` = 21891
+- `bad_fibonacci_calls` = 21891
 - `good_fibonacci_calls` = 20
 - `linear_sum_max_depth` = 257
 - `binary_sum_max_depth` = 9
